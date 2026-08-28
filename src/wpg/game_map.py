@@ -136,10 +136,10 @@ class GameMap:
         # Now based entirely on cell type, not coordinates!
         if not self.is_valid_position(coordinates):
             return False
-        return self.grid[coordinates.y][coordinates.x] in [CellType.SAVANNA, CellType.TREES]
+        return bool(self.grid[coordinates.y][coordinates.x] in [CellType.SAVANNA, CellType.TREES])
 
     def is_kind(self, coordinates: Coordinates, cell_type: CellType) -> bool:
-        return self.grid[coordinates.y][coordinates.x] == cell_type
+        return bool(self.grid[coordinates.y][coordinates.x] == cell_type)
 
     def is_base(self, coordinates: Coordinates) -> bool:
         return self.is_kind(coordinates, CellType.BASE)

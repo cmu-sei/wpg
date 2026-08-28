@@ -134,7 +134,7 @@ class HPDroneAdaptMgr(DroneAdaptMgr):
                 break
 
         if tactic is not None:
-            tactic_set.append((tactic['tactic'], tactic['params']))
+            tactic_set.append((tactic['tactic'], tactic.get('params', {})))
         return tactic_set
 
     def get_strategy_by_name(self, name):

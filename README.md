@@ -66,12 +66,12 @@ To install from the repository, run:
 
 - On Linux/macOS:
 ```shell
-python3 -m pip install git+https://github.com/gamoreno/wpg.git
+python3 -m pip install git+https://github.com/cmu-sei/wpg.git
 ```
 
 - On Windows:
 ```bat
-python -m pip install git+https://github.com/gamoreno/wpg.git
+python -m pip install git+https://github.com/cmu-sei/wpg.git
 ```
 
 ## Running Examples
@@ -146,7 +146,7 @@ wpg-exp --print-summary
 ```
 Result summary:
  total_runs  average_steps  average_moe  SUCCESS  POACHER_NOT_ID  POACHER_NOT_FOUND  DRONE_LOST  UNKNOWN
-         50           39.1      964.024       50               0                  0           0        0
+         50          43.56      961.264       50               0                  0           0        0
 ```
 
 We can see that the mission was successful in all the runs.
@@ -161,10 +161,10 @@ wpg-exp --print-summary
 ```
 Result summary:
  total_runs  average_steps  average_moe  SUCCESS  POACHER_NOT_ID  POACHER_NOT_FOUND  DRONE_LOST  UNKNOWN
-         50          72.02     744.6964       39               0                  0          11        0
+         50          71.36     765.0233       40               0                  0          10        0
 ```
 
-We can see that the drone was lost in 11 out of the 50 runs because it ran out of battery.
+We can see that the drone was lost in 10 out of the 50 runs because it ran out of battery.
 
 Now, let's try with a different strategy file.
 The following command executes 50 simulations with an improved strategy file.
@@ -176,15 +176,15 @@ wpg-exp --print-summary
 ```
 Result summary:
  total_runs  average_steps  average_moe  SUCCESS  POACHER_NOT_ID  POACHER_NOT_FOUND  DRONE_LOST  UNKNOWN
-         50          63.68    902.18178       42               8                  0           0        0
+         50          64.34     913.7222       44               6                  0           0        0
 ```
 
-We can see that the drone was able to identify the poacher in 42 out of the 50 runs.
+We can see that the drone was able to identify the poacher in 44 out of the 50 runs.
 There was no run in which the drone was not able to find the poacher.
-However, in eight runs, the drone was not able to identify the poacher.
+However, in six runs, the drone was not able to identify the poacher.
 With this strategy file, the drone returns to base before running out of battery even
 if it has not been able to achieve the mission objective.
-We can see that 70% of the MoE that had been lost was recovered.
+We can see that 75% of the MoE that had been lost was recovered.
 
 The following section provides more details about running, configuring, and extending WPG.
 
@@ -196,7 +196,7 @@ adaptation manager, use this type of installation.
 First, clone this repository:
 
 ```
-git clone https://github.com/gamoreno/wpg.git
+git clone https://github.com/cmu-sei/wpg.git
 cd wpg
 ```
 

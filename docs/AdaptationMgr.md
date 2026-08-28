@@ -107,6 +107,7 @@ and the tactics provided by the task autonomy of the drone.
 |:----------------------|:----------------------------------------------|:-----------------------------------------------------------------------------------------|
 | `actuation_state`     | `IDLE` \| `RUNNING` \| `SUCCESS` \| `FAILURE` | Status of tactic execution.                                                              |
 | `aoi_ingress_coords`  | `{'x': ?, 'y': ?}`                            | Coordinates where the drone enters the AoI.                                              |
+| `at_base`             | `boolean`                                     | True if the drone is at the base.                                                        |
 | `can_navigate`        | `boolean`                                     | True if the drone is capable of moving and navigating.                                   |
 | `continuous_id_done`  | `boolean`                                     | True if the consecutive identification requirement has been met.                         |
 | `drone_coords`        | `{'x': ?, 'y': ?}`                            | Coordinates of the drone.                                                                |

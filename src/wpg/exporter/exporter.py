@@ -107,7 +107,10 @@ def concat_runs(data_dir: str, output_file_name: str, join_func: Callable[[pa.Ta
             column_types={
                 "poacher_action": pa.string(),
                 "poacher.x": pa.float64(),
-                "poacher.y": pa.float64()
+                "poacher.y": pa.float64(),
+                "tactic": pa.string(),
+                "tactic_params": pa.string(),
+                "strategy": pa.string()
             }
         )
         drone = csv.read_csv(drone_path, convert_options=drone_convert_options)

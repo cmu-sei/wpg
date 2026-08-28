@@ -59,6 +59,9 @@ Configuration for the adversary's behavior, detection, and combat abilities.
 | `gun_range`              | `1`         | Range for the poacher's gun.                                                                                                                                                                                           |
 | `gun_accuracy`           | `0.7`       | Probability that the poacher can hit the drone with the gun.                                                                                                                                                           |
 | `gps_denial_probability` | `1.0`       | For behaviors with GPS denial, the probability that the poacher will jam the GPS signal. If GPS is denied, it is denied for the entire simulation.                                                                     |
+| `start_roam_probability` | `0.2`       | Probability that the poacher starts roaming when poaching.                                                                                                                                                             |
+| `start_poach_probability`| `0.3`       | Probability that the poacher starts poaching when roaming.                                                                                                                                                             |
+
 
 
 ## Running Multiple Simulations in Parallel

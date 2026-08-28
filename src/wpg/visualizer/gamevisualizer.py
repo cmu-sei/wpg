@@ -51,11 +51,27 @@ class GameVisualizer:
     def __init__(self, output_dir):
         pygame.init()
 
+        # Load map data first so we can size the window based on its shape
+        self.map_grid = pd.read_csv(output_dir.joinpath(MAP_DATA_CSV), header=None).values
+        self.map_rows, self.map_cols = self.map_grid.shape
+
+        # Force square cells: derive one cell_size from the larger map dimension
+        MAX_GRID_SIZE = 800
+        cell_size = MAX_GRID_SIZE / max(self.map_rows, self.map_cols)
+        self.cell_width = self.cell_height = cell_size
+        self.GRID_WIDTH = cell_size * self.map_cols
+        self.GRID_HEIGHT = cell_size * self.map_rows
+
         # Window and panel dimensions
-        self.GRID_WIDTH, self.GRID_HEIGHT = 800, 800
         self.PANEL_WIDTH = 300
-        self.WIDTH = self.GRID_WIDTH + self.PANEL_WIDTH
-        self.HEIGHT = self.GRID_HEIGHT
+        self.WIDTH = int(self.GRID_WIDTH + self.PANEL_WIDTH)
+        # Window height is fixed at MAX_GRID_SIZE regardless of the grid's
+        # actual height, so the reporting panel always has full room to
+        # render its labels/values/controls without squishing. GRID_HEIGHT
+        # can never exceed MAX_GRID_SIZE (same cell_size derivation), so the
+        # grid always fits inside this window, with empty space below it on
+        # non-square maps.
+        self.HEIGHT = MAX_GRID_SIZE
 
         # Side panel colors
         self.PANEL_BG = (40, 40, 45)
@@ -88,21 +104,15 @@ class GameVisualizer:
         self.section_font = pygame.font.SysFont(None, 25)
         self.field_font   = pygame.font.SysFont(None, 19)
 
-        # Load all of the simulation and map data
+        # Load the remaining simulation data (map already loaded above)
         self.df = pd.read_csv(output_dir.joinpath(GAME_DATA_CSV))
         self.drone_df = pd.read_csv(output_dir.joinpath(DRONE_DATA_CSV))
         self.poacher_df = pd.read_csv(output_dir.joinpath(POACHER_DATA_CSV))
-        self.map_grid =pd.read_csv(output_dir.joinpath(MAP_DATA_CSV), header=None,).values
         self.results_df = pd.read_csv(output_dir.joinpath(GAME_RESULT_CSV))
-        
-        # Current simulation state 
+
+        # Current simulation state
         self.time_step = 0
         self.frame = 0
-
-        # Dynamic Grid Calculations
-        self.map_rows, self.map_cols = self.map_grid.shape
-        self.cell_width = self.GRID_WIDTH / self.map_cols
-        self.cell_height = self.GRID_HEIGHT / self.map_rows
 
         # fallback colors if sprite loading fails
         self.terrain_colors = {

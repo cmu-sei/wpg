@@ -75,7 +75,7 @@ class HideUnderTreeBehaviour(py_trees.behaviour.Behaviour):
 
 
 class PoachBehaviour(py_trees.behaviour.Behaviour):
-    def __init__(self, actuation_plan: ActuationPlan, name='Poach'):
+    def __init__(self, actuation_plan: ActuationPlan, start_roam_probability=0.2, start_poach_probability=0.3, name='Poach', **kwargs):
         super().__init__(name)
         self.actuation_plan = actuation_plan
         self.blackboard = self.attach_blackboard_client(namespace=POACHER_NAMESPACE)
@@ -83,6 +83,8 @@ class PoachBehaviour(py_trees.behaviour.Behaviour):
         self.rng = get_rng_manager().np_rng("poacher/wander")
         self.poaching = False  # if not poaching, it's moving
         self.wander_countdown = 0  # forces the poacher to move after hiding
+        self.start_roam_probability = start_roam_probability
+        self.start_poach_probability = start_poach_probability
 
     def update(self):
         """
@@ -96,7 +98,7 @@ class PoachBehaviour(py_trees.behaviour.Behaviour):
             return py_trees.common.Status.FAILURE
 
         if self.poaching:
-            if self.rng.random() < 0.2:
+            if self.rng.random() < self.start_roam_probability:
                 # stop poaching
                 self.poaching = False
                 return py_trees.common.Status.FAILURE  # because it's in a select
@@ -106,7 +108,7 @@ class PoachBehaviour(py_trees.behaviour.Behaviour):
             if self.wander_countdown > 0:
                 self.wander_countdown -= 1
             if self.wander_countdown <= 0:
-                if self.rng.random() < 0.3:
+                if self.rng.random() < self.start_poach_probability:
                     # start poaching
                     self.poaching = True
                     return py_trees.common.Status.SUCCESS
@@ -234,6 +236,8 @@ class Poacher:
         self.gun_accuracy = config['gun_accuracy']
         self.gps_denial_probability = config['gps_denial_probability']
         self.hide_tree_max_distance = config['hide_tree_max_distance']
+        self.start_roam_probability = config['start_roam_probability']
+        self.start_poach_probability = config['start_poach_probability']
         self.location = Coordinates(x, y)
         self.drone_detected = False
         self.actuation_plan = ActuationPlan('poacher')
@@ -279,7 +283,7 @@ class Poacher:
                 hide.add_children([is_drone_detected, hide_under_tree])
                 poacher.add_children([hide])
             wander = WanderBehaviour(self.actuation_plan, name='Wander')
-            poach = PoachBehaviour(self.actuation_plan, name='Poach')
+            poach = PoachBehaviour(self.actuation_plan, self.start_roam_probability, self.start_poach_probability, name='Poach')
             do = py_trees.composites.Selector(name='Do', memory=False)
             do.add_children([poach, wander])
 
@@ -309,7 +313,7 @@ class Poacher:
         deal_with_drone.add_children([inverter, shoot_if_in_range])
 
         wander = WanderBehaviour(self.actuation_plan, name='Wander')
-        poach = PoachBehaviour(self.actuation_plan, name='Poach')
+        poach = PoachBehaviour(self.actuation_plan, self.start_roam_probability, self.start_poach_probability, name='Poach')
         do = py_trees.composites.Selector(name='Do', memory=False)
         do.add_children([poach, wander])
 
@@ -333,7 +337,7 @@ class Poacher:
         deal_with_drone.add_children([inverter, hide, shoot_if_in_range])
 
         wander = WanderBehaviour(self.actuation_plan, name='Wander')
-        poach = PoachBehaviour(self.actuation_plan, name='Poach')
+        poach = PoachBehaviour(self.actuation_plan, self.start_roam_probability, self.start_poach_probability, name='Poach')
         do = py_trees.composites.Selector(name='Do', memory=False)
         do.add_children([poach, wander])
 

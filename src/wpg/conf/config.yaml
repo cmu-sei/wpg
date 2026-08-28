@@ -115,3 +115,10 @@ poacher:
   # For behaviors with GPS denial, the probability that the poacher will jam GPS signal.
   # If GPS is denied, it is denied for the entire simulation.
   gps_denial_probability: 1.0
+
+  # Probability that the poacher starts roaming when poaching.
+  start_roam_probability: 0.2
+
+  # Probability that the poacher starts poaching when roaming.
+  start_poach_probability: 0.3
+

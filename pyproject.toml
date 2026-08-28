@@ -1,6 +1,6 @@
 [project]
 name = "wpg"
-version = "0.1.1"
+version = "1.0.0"
 description = "Wildlife Protection Game"
 authors = [{name = "Gabriel Moreno", email = "gmoreno@sei.cmu.edu"}]
 requires-python = ">=3.11"
@@ -32,8 +32,14 @@ adapt = ["**/*.json"]
 [tool.setuptools.dynamic]
 optional-dependencies = {dev = {file = ["dev-requirements.txt"]}} # add packages for development in the dev-requirements.txt file
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "regression: slow end-to-end checks of the documented simulation results",
+]
+
 [project.scripts]
 wpg = "wpg.__main__:main"
 wpg-viz = "wpg.visualizer.cli:main"
 wpg-exp = "wpg.exporter.exporter:main"
-
